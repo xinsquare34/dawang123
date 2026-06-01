@@ -1,0 +1,33 @@
+{
+  "name": "hermes-short-term-hedge-quant-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hermes Short-Term Hedge Quant System - local research, backtesting, paper simulation, and safety-audited hedge research.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint-future.mjs",
+    "audit:safety": "node scripts/audit-safety.mjs",
+    "audit:research": "node scripts/audit-research.mjs",
+    "trial:first-real": "node scripts/run-first-real-dataset-trial.mjs",
+    "trial:batch-real": "node scripts/run-batch-real-dataset-trials.mjs",
+    "prep:user-offline": "node scripts/prepare-user-offline-data.mjs",
+    "prep:user-offline:batch": "node scripts/prepare-user-offline-batch.mjs",
+    "record:local-build": "node scripts/record-local-build-verification.mjs"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

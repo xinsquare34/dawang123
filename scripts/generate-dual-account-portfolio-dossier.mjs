@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+import { readFileSync } from "node:fs";
+import { buildHedgeCycleStabilityAudit } from "../src/lib/hedgeCycleStabilityAudit.ts";
+import { buildHedgeCycleRegimeAudit } from "../src/lib/hedgeCycleRegimeAudit.ts";
+import { buildHedgeCycleTimeframeConsistency } from "../src/lib/hedgeCycleTimeframeConsistency.ts";
+import { calculateDualAccountRobustness } from "../src/lib/dualAccountRobustnessScore.ts";
+import { evaluateDualAccountPaperReplayEligibility } from "../src/lib/dualAccountPaperReplayEligibilityGate.ts";
+import { buildDualAccountReplayIndex } from "../src/lib/dualAccountReplayIndex.ts";
+import { evaluateDualAccountPromotionGate, reevaluateDualAccountPromotion } from "../src/lib/dualAccountPromotionGate.ts";
+import { rerankHedgeCandidatesFromReplay } from "../src/lib/hedgeCandidateRanking.ts";
+import { saveDualAccountPortfolioDossier } from "../src/lib/dualAccountPortfolioDossier.ts";
+const batchFiles = await import("node:fs").then(({ readdirSync, existsSync }) => existsSync("k线数据分析/dual_account_replays") ? readdirSync("k线数据分析/dual_account_replays").filter((file) => file.endsWith("_summary.json")) : []);
+const batchReplay = batchFiles.length ? JSON.parse(readFileSync(`k线数据分析/dual_account_replays/${batchFiles.at(-1)}`, "utf8")) : { datasetCount: 0, executedCount: 0, aggregateHedgeCycleMetrics: { hedgeCycleCount: 0 }, aggregateExposureRisk: { exposureVerdict: "unknown" }, aggregateRebateAudit: { dependencyLevel: "unknown", verdict: "warning" } };
+const stability = buildHedgeCycleStabilityAudit("k线数据分析/dual_account_replays");
+const regime = buildHedgeCycleRegimeAudit(stability);
+const timeframe = buildHedgeCycleTimeframeConsistency(stability);
+const robustness = calculateDualAccountRobustness({ stability, regime, timeframe, hasDualReplay: stability.datasetCount > 0 });
+const index = buildDualAccountReplayIndex("k线数据分析/dual_account_replays");
+const eligibility = evaluateDualAccountPaperReplayEligibility({ replayCount: index.replayCount, journalCount: index.hedgeCycleJournalCount, equityCount: Math.floor(index.equityCurveCount / 3), exposureCount: Math.floor(index.exposureSeriesCount / 3), mismatchCount: index.mismatchEventCount, stability, regime, timeframe });
+const reranking = rerankHedgeCandidatesFromReplay([], true);
+const decision = evaluateDualAccountPromotionGate({ dualAccountAccountingPass: true, hedgeCyclePnlPass: stability.datasetCount > 0, hedgeRatioControlPass: true, netExposureControlPass: true, legMismatchSimulationPass: robustness.verdict !== "reject", rebateDependencyPass: !robustness.reasons?.includes("rebate_dependency_high"), dualAccountPaperReplayPass: index.replayCount > 0, humanReviewPass: false });
+const promotion = reevaluateDualAccountPromotion({ replayEvidencePresent: index.replayCount > 0, robustnessVerdict: robustness.verdict, eligibilityPass: eligibility.eligibleForExpandedPaperReplay, rankingPrimaryMetric: "hedge_cycle", decision });
+const saved = saveDualAccountPortfolioDossier({ batchReplay, stability, regime, timeframe, robustness, eligibility, reranking, promotion });
+console.log(JSON.stringify(saved, null, 2));

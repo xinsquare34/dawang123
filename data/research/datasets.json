@@ -1,0 +1,25 @@
+{
+  "manifests": [
+    {
+      "datasetId": "downloaded_BTCUSDT_5m_57fc0bdc8d23",
+      "filename": "/var/folders/fz/v3qlm6693fg3mglh6tg68lnh0000gp/T/hermes-downloaded-manifest-4ibvKX/d.csv",
+      "sha256": "89248163a82ccee3fd7d3e949bd3bbcd0c82db53c778a551411bb1ca39a818c2",
+      "rowCount": 1,
+      "symbol": "BTCUSDT",
+      "timeframe": "5m",
+      "sourceLabel": "binance_public_data",
+      "sourceType": "user_offline",
+      "exchangeLabel": "binance_public_data",
+      "createdAt": "2026-05-31T13:15:11.440Z",
+      "importedAt": "2026-05-31T13:15:11.441Z",
+      "startTime": 1700000000000,
+      "endTime": 1700000000000,
+      "schemaType": "generic_ohlcv",
+      "dataQualityScore": 100,
+      "regimeCoverageSummary": "not_labeled",
+      "provenanceStatus": "valid",
+      "promotionCap": "L3_WALK_FORWARD_PASS",
+      "warnings": []
+    }
+  ]
+}

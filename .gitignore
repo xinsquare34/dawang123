@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+
+# Generated research outputs can be large. Keep only the public README by default.
+k线数据分析/*
+!k线数据分析/README.md

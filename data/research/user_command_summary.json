@@ -1,0 +1,34 @@
+{
+  "status": "npm_missing",
+  "commands": [
+    "node -v",
+    "npm -v",
+    "npm install",
+    "npm run typecheck",
+    "npm run build",
+    "npm run dev",
+    "node scripts/prepare-user-offline-data.mjs --input ~/Downloads/BTCUSDT_5m.csv --symbol BTCUSDT --timeframe 5m --exchange user_provided_exchange_name --out data/user_offline/ --preview-rows 5",
+    "node scripts/run-single-strategy-lab.mjs --csv data/user_offline/BTCUSDT_5m_user_offline.csv --meta data/user_offline/BTCUSDT_5m_user_offline.meta.json --strategy-family trend_momentum --strategy-version trend_momentum_v1 --out data/research/strategy_lab_runs/",
+    "node scripts/run-batch-strategy-lab.mjs --input-dir data/user_offline/ --strategy-family trend_momentum --strategy-version trend_momentum_v1 --out data/research/strategy_lab_runs/",
+    "node scripts/audit-safety.mjs",
+    "node scripts/audit-research.mjs"
+  ],
+  "explanations": [
+    "All commands are local-only.",
+    "Offline Strategy Lab output is research evidence, not investment advice.",
+    "Paper replay is not live execution."
+  ],
+  "blockedCommands": [
+    "npm install",
+    "npm run typecheck",
+    "npm run build",
+    "npm run dev",
+    "node scripts/run-single-strategy-lab.mjs ...",
+    "node scripts/run-batch-strategy-lab.mjs ..."
+  ],
+  "warnings": [
+    "npm_missing_or_unverified",
+    "frontend_build_unverified",
+    "waiting_for_real_offline_data"
+  ]
+}

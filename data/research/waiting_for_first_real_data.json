@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-05-23T00:00:00.000Z",
+  "userOfflineDir": "data/user_offline",
+  "candidateCount": 0,
+  "expectedFiles": [
+    "data/user_offline/BTCUSDT_5m_user_offline.csv",
+    "data/user_offline/BTCUSDT_5m_user_offline.meta.json"
+  ],
+  "exampleCsvName": "BTCUSDT_5m_user_offline.csv",
+  "exampleMetaName": "BTCUSDT_5m_user_offline.meta.json",
+  "requiredColumns": [
+    "timestamp",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "exampleMetaJson": {
+    "sourceLabel": "user_offline_export",
+    "exchangeLabel": "user_provided_exchange_name",
+    "symbol": "BTCUSDT",
+    "timeframe": "5m",
+    "sourceType": "user_offline",
+    "exportedAt": "2026-05-22T00:00:00.000Z",
+    "timezone": "UTC",
+    "notes": "User-provided offline historical OHLCV. No credential material stored."
+  },
+  "commandsToPrepareData": [
+    "node scripts/prepare-user-offline-data.mjs --input ~/Downloads/BTCUSDT_5m.csv --symbol BTCUSDT --timeframe 5m --exchange user_provided_exchange_name --out data/user_offline/ --preview-rows 5"
+  ],
+  "commandsToRunSingleLab": [
+    "node scripts/run-single-strategy-lab.mjs --csv data/user_offline/BTCUSDT_5m_user_offline.csv --meta data/user_offline/BTCUSDT_5m_user_offline.meta.json --strategy-family trend_momentum --strategy-version trend_momentum_v1 --out data/research/strategy_lab_runs/"
+  ],
+  "commandsToRunBatchLab": [
+    "node scripts/run-batch-strategy-lab.mjs --input-dir data/user_offline/ --strategy-family trend_momentum --strategy-version trend_momentum_v1 --out data/research/strategy_lab_runs/"
+  ],
+  "warnings": [
+    "waiting_for_user_real_offline_data",
+    "synthetic_data_must_not_be_used_as_real_offline_evidence"
+  ],
+  "nextRequiredActions": [
+    "provide local CSV and meta.json",
+    "run preparation CLI",
+    "run audit-safety and audit-research after Strategy Lab"
+  ]
+}

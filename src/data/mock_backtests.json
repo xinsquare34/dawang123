@@ -1,0 +1,14 @@
+[
+  {
+    "strategyId": "trend_momentum",
+    "mode": "Backtest",
+    "verdict": "sample_too_small",
+    "note": "Mock record for UI; real report is produced by src/lib/backtest.ts."
+  },
+  {
+    "strategyId": "hedge_vol_capture",
+    "mode": "Paper",
+    "verdict": "continue_validation",
+    "note": "Virtual A/B hedge simulation only; no exchange calls."
+  }
+]

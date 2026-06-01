@@ -1,0 +1,18 @@
+{
+  "totalCandidates": 0,
+  "byCategory": {
+    "rejected_rebate_dependent": 0,
+    "rejected_execution_fragile": 0,
+    "rejected_risk_budget_breach": 0,
+    "rejected_data_insufficient": 0,
+    "observe_only": 0,
+    "paper_replay_candidate": 0,
+    "needs_more_data": 0,
+    "human_review_required": 0
+  },
+  "topReasons": [],
+  "nextActions": [
+    "run strategy lab pipeline on user offline data"
+  ],
+  "verdict": "needs_more_data"
+}

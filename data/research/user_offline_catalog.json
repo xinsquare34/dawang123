@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-05-23T00:00:00.000Z",
+  "candidateCount": 0,
+  "readyCount": 0,
+  "blockedCount": 0,
+  "limitedTrialCount": 0,
+  "bySymbol": {},
+  "byTimeframe": {},
+  "bySourceLabel": {},
+  "datasets": [],
+  "warnings": [
+    "no_real_offline_data_candidates"
+  ]
+}

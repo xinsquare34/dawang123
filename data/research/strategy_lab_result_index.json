@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-05-23T00:00:00.000Z",
+  "runCount": 0,
+  "dossierCount": 0,
+  "candidateRankingCount": 0,
+  "paperReplayCount": 0,
+  "matrixCount": 0,
+  "latestRun": null,
+  "runs": [],
+  "warnings": [
+    "waiting_for_user_real_offline_data"
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "paper_001",
+    "status": "simulated_observation",
+    "entry": "next_bar_open",
+    "exit": "time_stop",
+    "mfe": 0.012,
+    "mae": -0.006,
+    "failureReason": "sample replay mock"
+  }
+]
